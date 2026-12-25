@@ -31,3 +31,20 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run check:packed
+
+  # the packed package in a small application, in three browsers; the image has them and has to match @playwright/test in e2e
+  angular:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.0-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: [21, 22]
+    env:
+      # Firefox does not start when the home folder belongs to somebody else
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: npm run build -w packages/ngx
+      - run: sh packages/ngx/e2e/run.sh ${{ matrix.angular }}

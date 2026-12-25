@@ -17,5 +17,5 @@ test('tones, hovers and themes are those of the library', () => {
 
 test('Angular and the styles are peers, so an application has one copy of each', () => {
   assert.deepEqual(Object.keys(dist.dependencies), ['tslib']);
-  assert.deepEqual(Object.keys(dist.peerDependencies).sort(), ['@angular/core', 'doner-tiles-ui']);
+  assert.deepEqual(Object.keys(dist.peerDependencies).sort(), ['@angular/core', '@angular/forms', 'doner-tiles-ui']);
 });
