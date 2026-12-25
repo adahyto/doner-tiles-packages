@@ -11,6 +11,6 @@
     "check:packed": "node scripts/check-packed.mjs"
   },
   "engines": {
-    "node": "^22.12.0 || >=24.0.0"
+    "node": "^22.17.0 || >=24.0.0"
   }
 }

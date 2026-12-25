@@ -20,16 +20,20 @@
       "default": "./dist/index.js"
     }
   },
+  "bin": {
+    "doner-tiles-mcp": "dist/cli.js"
+  },
   "files": ["dist"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "tsc --noEmit && vitest run"
   },
   "engines": {
-    "node": "^22.12.0 || >=24.0.0"
+    "node": "^22.17.0 || >=24.0.0"
   },
   "dependencies": {
-    "doner-tiles-ui": "^4.1.0"
+    "doner-tiles-ui": "^4.1.0",
+    "parse5": "^8.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
