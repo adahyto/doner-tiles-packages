@@ -1,6 +1,7 @@
 # doner-tiles-mcp
 
-Checks HTML written with [doner-tiles-ui](https://github.com/adahyto/doner_tiles_ui). Not published yet.
+Checks HTML written with [doner-tiles-ui](https://github.com/adahyto/doner_tiles_ui). Not published.
+There is no MCP server in it, [`llms.txt` is enough for assistants](../../docs/gate/README.md).
 
 ```sh
 npx doner-tiles-mcp check index.html "dist/**/*.html"

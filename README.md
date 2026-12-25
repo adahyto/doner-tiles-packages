@@ -7,7 +7,7 @@ components in seven themes ([demo](https://ui.doner.cloud/)). The library itself
 
 | Package | For |
 | --- | --- |
-| `doner-tiles-mcp` | checks HTML written with the library, and a server for AI assistants (Model Context Protocol) |
+| `doner-tiles-mcp` | a command that checks HTML written with the library; a server for AI assistants [turned out not to be needed](docs/gate/README.md) |
 | `ngx-doner-tiles` | Angular 21.2 and newer: typed directives, form fields with errors that screen readers hear, a theme service |
 
 ## License

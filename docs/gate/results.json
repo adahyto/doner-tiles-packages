@@ -1,0 +1,126 @@
+[
+  {
+    "id": "01-login",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "01-login",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "02-orders",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "02-orders",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "03-settings",
+    "variant": "llms",
+    "errors": [
+      "check 34: dnr-segment has no name for a screen reader"
+    ],
+    "warnings": []
+  },
+  {
+    "id": "03-settings",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "04-checkout",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "04-checkout",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "05-dashboard",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "05-dashboard",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "06-plants",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "06-plants",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "07-help",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "07-help",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "08-empty",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "08-empty",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "09-bootstrap",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "09-bootstrap",
+    "variant": "check",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "10-missing",
+    "variant": "llms",
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "id": "10-missing",
+    "variant": "check",
+    "errors": [
+      "missing input[type=checkbox]"
+    ],
+    "warnings": []
+  }
+]

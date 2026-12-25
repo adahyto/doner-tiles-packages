@@ -2,8 +2,8 @@
   "name": "doner-tiles-mcp",
   "version": "0.0.0",
   "private": true,
-  "description": "Checks HTML written with doner-tiles-ui, and tells AI assistants what is in the library",
-  "keywords": ["doner-tiles-ui", "css", "html", "lint", "accessibility", "mcp", "model-context-protocol"],
+  "description": "Checks HTML written with doner-tiles-ui",
+  "keywords": ["doner-tiles-ui", "css", "html", "lint", "accessibility"],
   "homepage": "https://github.com/adahyto/doner-tiles-packages/tree/main/packages/mcp#readme",
   "repository": {
     "type": "git",
