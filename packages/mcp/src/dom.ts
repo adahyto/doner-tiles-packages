@@ -59,6 +59,8 @@ export function textOf(node: Node): string {
 const LABELABLE = new Set(["input", "select", "textarea", "meter", "progress"]);
 const FROM_CONTENT = new Set(["button", "a", "label", "summary"]);
 
+const isChoice = (element: Element) => element.tagName === "input" && /^(radio|checkbox)$/i.test(attr(element, "type") ?? "");
+
 // "missing": certainly no name. "outside": it points to an id that is not in this HTML. "placeholder": only a placeholder
 export type Name = "named" | "missing" | "outside" | "placeholder";
 
@@ -85,5 +87,10 @@ export function nameOf(element: Element, all: Element[]): Name {
   if (FROM_CONTENT.has(element.tagName) && textOf(element).trim()) return "named";
   if (element.tagName === "fieldset" && children(element).some((child) => child.tagName === "legend" && textOf(child).trim())) return "named";
   if (attr(element, "title")?.trim()) return "named";
+  // <fieldset><legend>View</legend><div class="dnr-segment">: the group around the choices has the name
+  if ([...walk(element)].some(isChoice)) {
+    const group = [...ancestors(element)].find((other) => other.tagName === "fieldset" || /^(radio)?group$/.test(attr(other, "role") ?? ""));
+    if (group && nameOf(group, all) === "named") return "named";
+  }
   return attr(element, "placeholder")?.trim() ? "placeholder" : "missing";
 }

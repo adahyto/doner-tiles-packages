@@ -9,6 +9,7 @@ or keys in it, commits with a noreply address. Code, comments and README are in 
   selectors, `src/cli.ts` the command. Plain `tsc`, Vitest; the tests of the command run `dist/`.
 - `packages/ngx` – `ngx-doner-tiles`: Angular, built by ng-packagr into `dist/`, which is the package that gets published.
 - `scripts/check-packed.mjs` – installs the packed files into an empty project. `scripts/use-library.sh` – tests with another doner-tiles-ui.
+- `docs/gate` – why there is no MCP server: assistants with `llms.txt` alone made no more mistakes. `run.sh` starts 20 paid runs of Claude.
 
 ## Commands
 

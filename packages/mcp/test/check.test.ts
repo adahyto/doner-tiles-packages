@@ -105,6 +105,8 @@ describe("names", () => {
     '<button class="dnr-btn"><img src="a.png" alt="Edit"></button>',
     '<button class="dnr-btn"><svg aria-label="Edit"></svg></button>',
     '<button class="dnr-btn" aria-label="Edit"><svg></svg></button>',
+    '<fieldset><legend>View</legend><div class="dnr-segment"><label><input type="radio" name="v">List</label></div></fieldset>',
+    '<p id="s">Share</p><div role="radiogroup" aria-labelledby="s"><div class="dnr-segment"><label><input type="radio" name="s">On</label></div></div>',
   ])("fine: %s", (html) => expect(field(html)).toEqual([]));
 
   test.each([
@@ -116,6 +118,9 @@ describe("names", () => {
     '<button class="dnr-btn"><img src="a.png" alt=""></button>',
     '<button class="dnr-btn"><span aria-hidden="true">✎</span></button>',
     '<nav class="dnr-segment"><a href="/">EN</a></nav>',
+    '<fieldset><legend>Page</legend><nav class="dnr-segment"><a href="/">EN</a></nav></fieldset>',
+    '<fieldset><div class="dnr-segment"><label><input type="radio" name="v">List</label></div></fieldset>',
+    '<fieldset><legend>View</legend><label><input class="dnr-input"></label></fieldset>',
   ])("missing: %s", (html) => expect(field(html)).toEqual(["error accessible-name"]));
 
   test("a placeholder is a warning", () => expect(field('<input class="dnr-input" placeholder="A">')).toEqual(["warning accessible-name"]));
