@@ -1,0 +1,39 @@
+{
+  "name": "doner-tiles-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Checks HTML written with doner-tiles-ui, and tells AI assistants what is in the library",
+  "keywords": ["doner-tiles-ui", "css", "html", "lint", "accessibility", "mcp", "model-context-protocol"],
+  "homepage": "https://github.com/adahyto/doner-tiles-packages/tree/main/packages/mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adahyto/doner-tiles-packages.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/adahyto/doner-tiles-packages/issues",
+  "author": "https://github.com/adahyto",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsc --noEmit && vitest run"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "dependencies": {
+    "doner-tiles-ui": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "~7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

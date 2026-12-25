@@ -1,0 +1,16 @@
+{
+  "name": "doner-tiles-packages",
+  "private": true,
+  "description": "Packages for doner-tiles-ui",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "check:packed": "node scripts/check-packed.mjs"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  }
+}
