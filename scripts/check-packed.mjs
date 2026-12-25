@@ -8,8 +8,7 @@ import path from 'node:path';
 const root = path.join(import.meta.dirname, '..');
 const project = mkdtempSync(path.join(tmpdir(), 'doner-packed-'));
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
-// ng-packagr makes a package of its own in dist
-const packages = { 'doner-tiles-mcp': 'packages/mcp', 'ngx-doner-tiles': 'packages/ngx/dist' };
+const packages = { 'doner-tiles-mcp': 'packages/mcp' };
 
 try {
   writeFileSync(path.join(project, 'package.json'), '{"private":true,"type":"module"}');
