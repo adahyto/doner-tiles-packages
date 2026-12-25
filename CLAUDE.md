@@ -1,0 +1,27 @@
+# doner-tiles-packages
+
+Packages built on doner-tiles-ui (https://github.com/adahyto/doner_tiles_ui). This repository is public: no private data, server addresses
+or keys in it, commits with a noreply address. Code, comments and README are in English.
+
+## Where things are
+
+- `packages/mcp` – `doner-tiles-mcp`: reads `manifest.json` of the library, will check HTML. Plain `tsc`, Vitest.
+- `packages/ngx` – `ngx-doner-tiles`: Angular, built by ng-packagr into `dist/`, which is the package that gets published.
+- `scripts/check-packed.mjs` – installs the packed files into an empty project. `scripts/use-library.sh` – tests with another doner-tiles-ui.
+
+## Commands
+
+```sh
+npm ci && npm run build && npm test && npm run check:packed
+```
+
+The tests of `packages/ngx` check what was built, so build first. Node 22 or 24.
+
+## Rules
+
+- What the library has (classes, tones, themes, rules) comes from its `manifest.json`, or a test compares it. No copies written by hand.
+- The library stays CSS only; what needs JavaScript or a framework lives here.
+- `ngx`: build with the lowest Angular it supports (21.2). An application needs an Angular at least as new as the one the library was built with.
+- `ngx`: Angular and doner-tiles-ui are peer dependencies. A directive only where it adds a type, an ARIA state or ids; a plain class otherwise.
+- Every package has its own version of TypeScript: Angular 21 takes only 5.9. Do not lift it to the root.
+- `"private": true` stays until the first release of a package, so nothing gets published by mistake.

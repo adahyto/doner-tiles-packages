@@ -1,0 +1,33 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # a new version of the library or of the tools may break a package that nobody has touched
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+        # the lowest version the packages promise to work with, and the newest one
+        library: ["4.1.0", latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: sh scripts/use-library.sh ${{ matrix.library }}
+      - run: npm run build
+      - run: npm test
+      - run: npm run check:packed
