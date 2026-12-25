@@ -5,7 +5,8 @@ or keys in it, commits with a noreply address. Code, comments and README are in 
 
 ## Where things are
 
-- `packages/mcp` – `doner-tiles-mcp`: reads `manifest.json` of the library, will check HTML. Plain `tsc`, Vitest.
+- `packages/mcp` – `doner-tiles-mcp`: reads `manifest.json` of the library and checks HTML. `src/check.ts` rules, `src/dom.ts` names and
+  selectors, `src/cli.ts` the command. Plain `tsc`, Vitest; the tests of the command run `dist/`.
 - `packages/ngx` – `ngx-doner-tiles`: Angular, built by ng-packagr into `dist/`, which is the package that gets published.
 - `scripts/check-packed.mjs` – installs the packed files into an empty project. `scripts/use-library.sh` – tests with another doner-tiles-ui.
 
@@ -15,11 +16,12 @@ or keys in it, commits with a noreply address. Code, comments and README are in 
 npm ci && npm run build && npm test && npm run check:packed
 ```
 
-The tests of `packages/ngx` check what was built, so build first. Node 22 or 24.
+The tests check what was built, so build first. Node 22 or 24.
 
 ## Rules
 
 - What the library has (classes, tones, themes, rules) comes from its `manifest.json`, or a test compares it. No copies written by hand.
+- `mcp`: an error is something certainly wrong; what may be right with the rest of the page or a script is a warning. A false error is a bug.
 - The library stays CSS only; what needs JavaScript or a framework lives here.
 - `ngx`: build with the lowest Angular it supports (21.2). An application needs an Angular at least as new as the one the library was built with.
 - `ngx`: Angular and doner-tiles-ui are peer dependencies. A directive only where it adds a type, an ARIA state or ids; a plain class otherwise.
