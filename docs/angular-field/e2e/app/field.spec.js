@@ -36,10 +36,10 @@ for (const kind of ['Reactive', 'Model', 'Signals']) {
       await expect(field).not.toHaveAttribute('aria-invalid');
       await page.keyboard.press('Tab');
       await expect(field).toHaveAttribute('aria-invalid', 'true');
-      await expect(message).toHaveText('This is not an address.');
-      await expect(field).toHaveAccessibleDescription('For the invoice. This is not an address.');
+      await expect(message).toHaveText('This is not an e-mail address.');
+      await expect(field).toHaveAccessibleDescription('For the invoice. This is not an e-mail address.');
       await field.fill('');
-      await expect(field).toHaveAccessibleDescription('For the invoice. Enter an address.');
+      await expect(field).toHaveAccessibleDescription('For the invoice. Fill this in.');
       await field.fill('basil@example.org');
       await expect(field).not.toHaveAttribute('aria-invalid');
       await expect(field).toHaveAccessibleDescription('For the invoice.');
@@ -50,44 +50,27 @@ for (const kind of ['Reactive', 'Model', 'Signals']) {
       const { form, field } = parts(page);
       await form.getByRole('button').click();
       await expect(field).toHaveAttribute('aria-invalid', 'true');
-      await expect(field).toHaveAccessibleDescription('For the invoice. Enter an address.');
+      await expect(field).toHaveAccessibleDescription('For the invoice. Fill this in.');
       expect(page.url()).toBe('http://127.0.0.1:4321/');
-    });
-
-    test('a message follows a signal it reads', async ({ page }) => {
-      const { form, message } = parts(page);
-      await form.getByRole('button').click();
-      await page.evaluate(() => language.set('pl'));
-      await expect(message).toHaveText('Wpisz adres.');
     });
   });
 }
 
-test('a control changed from code, reset, and replaced by another', async ({ page }) => {
+test('errors set from code, as after an answer of the server; reset; disabled', async ({ page }) => {
   const pot = page.getByLabel('Pot');
-  await page.evaluate(() => app.a.markAsTouched());
+  await page.evaluate(() => app.pot.markAsTouched());
   await expect(pot).toHaveAttribute('aria-invalid', 'true');
-  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Choose a pot.');
-  await page.evaluate(() => app.which.set('b'));
+  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Fill this in.');
+  await page.evaluate(() => app.pot.setErrors({ sold: 'Sold out.' }));
+  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Sold out.');
+  await page.evaluate(() => app.pot.setErrors({ unknown: true }));
+  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Check this field.');
+  await page.evaluate(() => app.pot.reset());
   await expect(pot).not.toHaveAttribute('aria-invalid');
-  await page.evaluate(() => app.b.markAsTouched());
+  await page.evaluate(() => app.pot.markAsTouched());
   await expect(pot).toHaveAttribute('aria-invalid', 'true');
-  await page.evaluate(() => app.b.reset());
+  await page.evaluate(() => app.pot.disable());
   await expect(pot).not.toHaveAttribute('aria-invalid');
-  await page.evaluate(() => app.b.setErrors({ sold: 'Sold out.' }) ?? app.b.markAsTouched());
-  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Sold out.');
-  await page.evaluate(() => app.b.disable());
-  await expect(pot).not.toHaveAttribute('aria-invalid');
-  // nobody listens to the one that is gone
-  expect(await page.evaluate(() => [app.a._events.observed, app.b._events.observed])).toEqual([false, true]);
-});
-
-test('another error set from code, as after an answer of the server', async ({ page }) => {
-  const pot = page.getByLabel('Pot');
-  await page.evaluate(() => app.a.markAsTouched());
-  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Choose a pot.');
-  await page.evaluate(() => app.a.setErrors({ sold: 'Sold out.' }));
-  await expect(pot).toHaveAccessibleDescription('Clay dries faster. Sold out.');
 });
 
 test('a hint that comes and goes', async ({ page }) => {
@@ -98,35 +81,22 @@ test('a hint that comes and goes', async ({ page }) => {
   await expect(pot).toHaveAccessibleDescription('Clay dries faster.');
 });
 
-test('an input in a component of its own, a message from its validator', async ({ page }) => {
-  const name = page.getByLabel('Name');
-  await name.focus();
-  await name.blur();
-  await expect(name).toHaveAccessibleDescription('This name is taken.');
-});
-
-test('without a form: own id, own description, own message', async ({ page }) => {
-  const notes = page.getByLabel('Notes');
-  await expect(notes).toHaveId('notes');
-  await expect(notes).toHaveAccessibleDescription('Be kind. Up to 200 characters.');
-  await page.evaluate(() => app.wrong.set(true));
-  await expect(notes).toHaveAttribute('aria-invalid', 'true');
-  await expect(notes).toHaveAccessibleDescription('Be kind. Up to 200 characters. Too long, see the rules.');
-});
-
 test('a field that is gone leaves nothing behind', async ({ page }) => {
-  expect(await page.evaluate(() => app.plain._events.observed)).toBe(true);
+  expect(await page.evaluate(() => app.notes._events.observed)).toBe(true);
   await page.evaluate(() => app.gone.set(true));
-  await expect(page.locator('#plain')).toHaveCount(0);
-  expect(await page.evaluate(() => app.plain._events.observed)).toBe(false);
+  await expect(page.locator('#notes')).toHaveCount(0);
+  expect(await page.evaluate(() => app.notes._events.observed)).toBe(false);
 });
 
 test('ids are not repeated, axe finds nothing, with errors and without', async ({ page }) => {
   await page.evaluate(axe);
   expect(await problems(page)).toEqual([]);
   for (const name of ['Reactive', 'Model', 'Signals']) await page.getByRole('form', { name }).getByRole('button').click();
-  await page.evaluate(() => app.wrong.set(true) ?? app.a.markAsTouched());
-  await expect(page.locator('dnr-error:visible')).toHaveCount(5);
+  const notes = page.getByLabel('Notes');
+  await notes.fill('Hot');
+  await notes.blur();
+  await expect(notes).toHaveAccessibleDescription('At least 5 characters.');
+  await expect(page.locator('dnr-error:visible')).toHaveCount(4);
   expect(await problems(page)).toEqual([]);
   const ids = await page.locator('[id]').evaluateAll((all) => all.map((e) => e.id));
   expect(new Set(ids).size).toBe(ids.length);

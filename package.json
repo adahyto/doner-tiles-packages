@@ -9,7 +9,7 @@
     "build": "npm run build --workspaces",
     "test": "npm test --workspaces",
     "check:packed": "node scripts/check-packed.mjs",
-    "e2e": "sh packages/ngx/e2e/run.sh"
+    "e2e:angular": "sh docs/angular-field/e2e/run.sh"
   },
   "engines": {
     "node": "^22.17.0 || >=24.0.0"
